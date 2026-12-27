@@ -1,0 +1,130 @@
+/* Amoraa Clinic — motion layer.
+   Principle: slow, precise, clinical. Long ease-out curves, small distances, one orchestrated moment per section.
+   Every effect is gated behind .js-anim (set only when the visitor has not asked for reduced motion),
+   so the page is complete and static without it. */
+
+:root {
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-silk: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-reveal: 1100ms;
+}
+
+/* ---------- Scroll progress (gold hairline under the header) ---------- */
+.scroll-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--gold-500); transform-origin: 0 50%; transform: scaleX(var(--sp, 0)); pointer-events: none; }
+.site-header { transition: transform 600ms var(--ease-expo), background-color var(--duration-normal) var(--ease-default), box-shadow var(--duration-normal) var(--ease-default); }
+.site-header.is-hidden { transform: translateY(calc(-100% - 16px)); }  /* 16 px more, so the pendant leaves too */
+
+/* ---------- Hero: load choreography ---------- */
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }  /* room for the tail of the g */
+.hero h1 .line > span { display: inline-block; }
+.js-anim .hero .pd-overline { animation: fadeUp 1000ms var(--ease-expo) 150ms both; }
+.js-anim .hero h1 .line > span { animation: lineUp 1300ms var(--ease-expo) both; }
+.js-anim .hero h1 .line:nth-child(1) > span { animation-delay: 250ms; }
+.js-anim .hero h1 .line:nth-child(2) > span { animation-delay: 420ms; }
+.js-anim .hero .lead { animation: fadeUp 1100ms var(--ease-expo) 700ms both; }
+.js-anim .hero-actions { animation: fadeUp 1100ms var(--ease-expo) 850ms both; }
+.js-anim .hero .trust-line { animation: fadeUp 1100ms var(--ease-expo) 1000ms both; }
+.js-anim .hero-media .pd-arch { animation: archReveal 1800ms var(--ease-silk) 200ms both; }
+.js-anim .hero-media .pd-arch img { animation: settle 2600ms var(--ease-expo) 200ms both; }
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes archReveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes settle { from { scale: 1.14; } to { scale: 1; } }
+
+/* ---------- Parallax (JS writes --py on [data-parallax]) ---------- */
+.parallax-img { transform: translate3d(0, var(--py, 0px), 0) scale(1.12); will-change: transform; transition: none !important; }
+.hero-media .pd-arch img.parallax-img { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); }
+.contour { transform: translate3d(0, var(--py, 0px), 0); }
+.js-anim .contour { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift { from { translate: 0 -6px; } to { translate: 0 8px; } }
+
+/* ---------- Section reveals (armed by JS only below the first screen) ---------- */
+.js-anim .reveal.armed { opacity: 0; transform: translateY(28px); }
+.js-anim .reveal.armed.in { opacity: 1; transform: none; transition: opacity var(--dur-reveal) var(--ease-expo), transform var(--dur-reveal) var(--ease-expo); transition-delay: calc(var(--i, 0) * 110ms); }
+
+/* Headings rise out of a mask */
+.js-anim .h2x.armed, .js-anim .closing h2.armed { clip-path: inset(0 0 100% 0); transform: translateY(24px); }
+.js-anim .h2x.armed.in, .js-anim .closing h2.armed.in { clip-path: inset(0 0 -20% 0); transform: none; transition: clip-path 1400ms var(--ease-expo), transform 1400ms var(--ease-expo); }
+
+/* Images open like a curtain, then settle */
+.js-anim .reveal-img.armed { clip-path: inset(100% 0 0 0); }
+.js-anim .reveal-img.armed.in { clip-path: inset(0 0 0 0); transition: clip-path 1600ms var(--ease-silk); }
+.js-anim .reveal-img.armed.in img { animation: settle 2400ms var(--ease-expo) both; }
+
+/* Treatment rows and proof items cascade */
+.js-anim .t-list.cascade > li { opacity: 0; transform: translateY(14px); }
+.js-anim .t-list.cascade.in > li { opacity: 1; transform: none; transition: opacity 900ms var(--ease-expo), transform 900ms var(--ease-expo); }
+.js-anim .t-list.cascade.in > li:nth-child(2) { transition-delay: 90ms; }
+.js-anim .t-list.cascade.in > li:nth-child(3) { transition-delay: 180ms; }
+.js-anim .t-list.cascade.in > li:nth-child(4) { transition-delay: 270ms; }
+.js-anim .t-list.cascade.in > li:nth-child(5) { transition-delay: 360ms; }
+.t-list.swap { animation: listIn 700ms var(--ease-expo); }
+
+/* ---------- Brands we trust: logo carousel (JS auto-scrolls; visitors can swipe) ---------- */
+.brands { padding-block: var(--space-10); border-bottom: 1px solid var(--color-border-subtle); }
+.brands .pd-overline { display: block; margin-bottom: var(--space-4); }
+.brands-scroller { display: flex; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); cursor: grab; }
+.brands-scroller::-webkit-scrollbar { display: none; }
+.brands-scroller:focus-visible { outline-offset: -2px; }
+.brands-track { display: flex; flex: none; align-items: center; list-style: none; margin: 0; padding: 0; }
+.brands-track li { flex: none; display: flex; align-items: center; justify-content: center; height: 72px; padding: 0 clamp(28px, 4vw, 56px); }
+.brands-track img { height: var(--h, 28px); width: auto; max-width: none; filter: grayscale(1) contrast(1.15); opacity: 0.7; transition: opacity 600ms var(--ease-expo), filter 600ms var(--ease-expo); user-select: none; -webkit-user-drag: none; }
+@media (hover: hover) { .brands-track li:hover img { filter: none; opacity: 1; } }
+
+/* ---------- Steps: numbered circles joined by a line that fills as you scroll ---------- */
+.steps { position: relative; --p: 0; }
+.steps li { border-top: 0; position: relative; }
+.steps .n { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--color-bg); border: 1px solid var(--color-border-subtle); font-size: 22px; position: relative; z-index: 1; transition: background-color 700ms var(--ease-expo), border-color 700ms var(--ease-expo), color 700ms var(--ease-expo); }
+.steps li.done .n { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-accent-on-inverse); }
+/* JS measures the first and last circle and writes --lx, --ly, --lw, --lh; --fx/--fy carry the fill */
+.steps::before, .steps::after { content: ""; position: absolute; left: var(--lx, 23px); top: var(--ly, 47px); width: var(--lw, 1px); height: var(--lh, 0px); background: var(--color-border-subtle); pointer-events: none; }
+.steps::after { background: var(--gold-500); transform-origin: 0 0; transform: scale(var(--fx, 1), var(--fy, 1)); }
+
+/* ---------- Reviews: auto-rotating carousel at every size ---------- */
+.review-dots { display: flex; justify-content: center; gap: 0; margin-top: var(--space-4); }
+.review-dots button { width: 30px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.review-dots button::before { content: ""; width: 6px; height: 6px; border-radius: var(--radius-full); background: var(--color-border); transition: width 500ms var(--ease-expo), background-color 500ms var(--ease-expo); }
+.review-dots button.on::before { width: 22px; background: var(--color-primary); }
+.review-dots button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; border-radius: var(--radius-sm); }
+.review-track { scroll-behavior: smooth; }
+.review-track .pd-review { transition: opacity 700ms var(--ease-expo), transform 700ms var(--ease-expo); }
+@media (min-width: 1024px) {
+  .reviews-wrap { align-items: center; }
+  .reviews-head { position: static; }
+  .review-track { grid-column: 5 / 13; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: calc(50% - var(--space-3)); gap: var(--space-6); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding-inline: 0; margin: 0; padding: 0 0 var(--space-2); }
+  .review-track .pd-review.feature { grid-column: auto; }
+  .review-track .pd-review blockquote, .review-track .pd-review.feature blockquote { font-size: 27px; line-height: 1.25; }
+  .review-dots { grid-column: 5 / 13; justify-content: flex-start; margin-left: -8px; }
+}
+
+/* ---------- FAQ: smooth open/close (JS animates height) ---------- */
+.pd-acc__panel { overflow: hidden; }
+
+/* ---------- Buttons and rows: quiet tactile feedback ---------- */
+.pd-btn { transition: background-color 220ms var(--ease-default), color 220ms var(--ease-default), border-color 220ms var(--ease-default), transform 500ms var(--ease-expo), box-shadow 500ms var(--ease-expo); }
+@media (hover: hover) {
+  .pd-btn--primary:hover, .pd-btn--inverse:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -12px rgb(31 43 37 / 0.45); }
+  .pd-btn--secondary:hover { transform: translateY(-2px); }
+}
+.pd-btn:active { transform: translateY(0) scale(0.98); }
+
+/* ---------- Closing: a gold line that draws as the section scrolls in ---------- */
+.closing { position: relative; overflow: hidden; }
+.closing > .wrap { position: relative; z-index: 1; }
+.closing-line { position: absolute; inset: 0 0 auto 0; width: 100%; height: 420px; pointer-events: none; z-index: 0; }
+.closing-line path { fill: none; stroke: var(--color-accent-on-inverse); stroke-width: 1.2; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: var(--draw, 1); vector-effect: non-scaling-stroke; }
+
+/* ---------- Reduced motion: everything static ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .parallax-img, .hero-media .pd-arch img.parallax-img { transform: scale(1.04); }
+  .contour { transform: none; }
+  .closing-line path { stroke-dashoffset: 0; }
+  .site-header.is-hidden { transform: none; }
+}
+.steps li { align-content: start; }
+@media (max-width: 767px) {
+  .brands-track li { height: 60px; padding: 0 20px; }
+  .brands-track img { height: calc(var(--h, 28px) * 0.82); }
+}
+.brands { border-top: 1px solid var(--color-border-subtle); }
