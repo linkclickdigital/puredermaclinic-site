@@ -370,7 +370,7 @@
     txSecs.forEach(function (sec) { txIO.observe(sec); });
   }
 
-  /* Call-back form: inline validation, then Formspree (when configured) or WhatsApp */
+  /* Call-back form: inline validation, then an email to the clinic (tools/callback-form/), or WhatsApp while data-endpoint is empty */
   var form = document.getElementById('cbForm');
   if (!form) return;
   var time = 'Afternoon';
@@ -420,17 +420,18 @@
       done('Thank you, ' + first + '.', 'WhatsApp has opened with your details. Press send and we’ll call you back.');
       return;
     }
-    submit.classList.add('is-busy'); submit.textContent = 'Sending';
+    if (submit.disabled) return; /* already sending */
+    document.getElementById('cbSendErr').hidden = true;
+    submit.disabled = true; submit.classList.add('is-busy'); submit.textContent = 'Sending';
     fetch(endpoint, {
       method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form) /* name, phone, best_time, consent, _gotcha */
-    }).then(function (r) {
-      if (!r.ok) throw new Error('send failed');
+      body: new URLSearchParams(new FormData(form)) /* name, phone, best_time, consent, _gotcha */
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) throw new Error('send failed');
       announce('form');
       done('Thank you, ' + first + '.', 'We’ll call ' + tel.value.trim() + ' (' + time.toLowerCase() + ').');
     }).catch(function () {
-      submit.classList.remove('is-busy'); submit.textContent = 'Request a call back';
+      submit.disabled = false; submit.classList.remove('is-busy'); submit.textContent = 'Request a call back';
       document.getElementById('cbSendErr').hidden = false;
     });
   });

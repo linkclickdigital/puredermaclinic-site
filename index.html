@@ -61,7 +61,7 @@
       "url": "https://amoraaclinic.com/",
       "description": "Doctor-led facial aesthetics in South Kensington and Greenford, London. Lip, cheek, jawline and tear trough filler, Profhilo, polynucleotides, skin boosters, microneedling, HIFU and other treatments with Dr Ali, an aesthetic doctor with more than 10 years' experience.",
       "telephone": "+447498002677",
-      "email": "info@puredermaclinic.com",
+      "email": "info@amoraaclinic.com",
       "logo": "https://amoraaclinic.com/assets/img/amoraa-aa-app-icon-512.png",
       "image": "https://amoraaclinic.com/assets/img/og-amoraa-clinic.jpg",
       "sameAs": [
@@ -89,7 +89,7 @@
         "@id": "https://amoraaclinic.com/#clinic"
       },
       "telephone": "+447498002677",
-      "email": "info@puredermaclinic.com",
+      "email": "info@amoraaclinic.com",
       "logo": "https://amoraaclinic.com/assets/img/amoraa-aa-app-icon-512.png",
       "image": "https://amoraaclinic.com/assets/img/og-amoraa-clinic.jpg",
       "priceRange": "££",
@@ -131,7 +131,7 @@
         "@id": "https://amoraaclinic.com/#clinic"
       },
       "telephone": "+447498002677",
-      "email": "info@puredermaclinic.com",
+      "email": "info@amoraaclinic.com",
       "logo": "https://amoraaclinic.com/assets/img/amoraa-aa-app-icon-512.png",
       "image": "https://amoraaclinic.com/assets/img/og-amoraa-clinic.jpg",
       "priceRange": "££",
@@ -735,7 +735,7 @@
         </ul>
         <div class="contact-lines">
           <a href="tel:+447498002677"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>07498 002677</a>
-          <a href="mailto:info@puredermaclinic.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>info@puredermaclinic.com</a>
+          <a href="mailto:info@amoraaclinic.com"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>info@amoraaclinic.com</a>
         </div>
       </div>
     </div>
@@ -746,8 +746,8 @@
           <h3>Request a call back</h3>
           <p class="muted" style="font-size:15px">Not ready to book? Leave your number and we'll call you back.</p>
         </div>
-        <!-- Set data-endpoint to the Formspree URL (https://formspree.io/f/xxxx). While empty, the form opens WhatsApp with the details instead. -->
-        <form id="cbForm" data-endpoint="" novalidate>
+        <!-- data-endpoint is the web app that emails the form to info@amoraaclinic.com (tools/callback-form/, set up as README.md explains). While empty, the form opens WhatsApp with the details instead. -->
+        <form id="cbForm" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbx2qyakP3B7ANPWWb4AIlUnWv-mkdKhmKSmeFdr9Ss3hDSh5iuUTQxyWk2qvMY6Pyf0xw/exec" novalidate>
           <div class="pd-field">
             <label for="cbName">Name</label>
             <input class="pd-input" id="cbName" name="name" autocomplete="name" required aria-describedby="cbNameErr">
@@ -824,7 +824,7 @@
       </div>
       <nav aria-labelledby="ftTreat"><h2 id="ftTreat">Treatments</h2><ul><li><a href="#treatments" data-concern="lips">Lips</a></li><li><a href="#treatments" data-concern="eyes">Under-eyes</a></li><li><a href="#treatments" data-concern="face">Face shape</a></li><li><a href="#treatments" data-concern="lines">Lines &amp; wrinkles</a></li><li><a href="#treatments" data-concern="skin">Skin quality</a></li></ul></nav>
       <nav aria-labelledby="ftClinic"><h2 id="ftClinic">Clinic</h2><ul><li><a href="about-dr-ali/">About Dr Ali</a></li><li><a href="treatments/#prices">Prices</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></nav>
-      <div><h2>Contact</h2><ul><li><a href="tel:+447498002677">07498 002677</a></li><li><a href="https://wa.me/447498002677" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@puredermaclinic.com">Email us</a></li><!-- clinics-directions:start --><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Humanly+1+Cromwell+Place+London+SW7+2JE" target="_blank" rel="noopener">Directions: South Kensington</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=30A+Bilton+Road+Perivale+London+UB6+7DS" target="_blank" rel="noopener">Directions: Greenford</a></li><!-- clinics-directions:end --></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="tel:+447498002677">07498 002677</a></li><li><a href="https://wa.me/447498002677" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="mailto:info@amoraaclinic.com">Email us</a></li><!-- clinics-directions:start --><li><a href="https://www.google.com/maps/search/?api=1&amp;query=Humanly+1+Cromwell+Place+London+SW7+2JE" target="_blank" rel="noopener">Directions: South Kensington</a></li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=30A+Bilton+Road+Perivale+London+UB6+7DS" target="_blank" rel="noopener">Directions: Greenford</a></li><!-- clinics-directions:end --></ul></div>
     </div>
     <div class="legal">
       <span>© <span id="year">2026</span> Amoraa Clinic. Treatments are for adults 18+ and subject to consultation. Results vary.</span>
@@ -852,6 +852,6 @@
   </div>
 </div>
 
-<script src="assets/js/main.js??v=20261228t" defer></script>
+<script src="assets/js/main.js?v=20261228v" defer></script>
 </body>
 </html>
