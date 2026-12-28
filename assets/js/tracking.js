@@ -1,5 +1,5 @@
-/* Amoraa Clinic: analytics and ad tracking, carried over from the old WordPress site.
-   - Google tag (gtag.js) for Google Analytics 4: G-CXYFT2ZLMG
+/* Amoraa Clinic: analytics and ad tracking.
+   - Google tag (gtag.js) for Google Analytics 4: G-605MCFNR13 (new property, 28 Dec 2026; the old site's was G-CXYFT2ZLMG)
    - Meta Pixel: 317103810841196
    UK PECR / GDPR: nothing is stored until the visitor accepts.
    - Google Consent Mode v2 starts with everything denied. Before consent, GA4 sends only cookieless pings.
@@ -11,7 +11,7 @@
    To test elsewhere, add ?pd_tracking=1 to the URL. */
 (function () {
   'use strict';
-  var GA_ID = 'G-CXYFT2ZLMG';
+  var GA_ID = 'G-605MCFNR13';
   var PIXEL_ID = '317103810841196';
   var KEY = 'pd-consent';
   var live = /(^|\.)(amoraaclinic|puredermaclinic)\.com$/.test(location.hostname) || /[?&]pd_tracking=1\b/.test(location.search);
