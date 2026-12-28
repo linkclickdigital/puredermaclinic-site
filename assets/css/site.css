@@ -204,9 +204,15 @@ em { font-style: italic; }
 .visit-info { display: grid; gap: var(--space-8); align-content: start; }
 .visit-info .photo { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3 / 2; background: var(--color-surface); }
 .visit-info .photo img { width: 100%; height: 100%; object-fit: cover; }
-.hours { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2) var(--space-6); font-size: 16px; }
-.hours dt { color: var(--color-text-secondary); }
-.hours dd { font-variant-numeric: tabular-nums; }
+.clinics { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-6); }
+.clinic { display: grid; gap: var(--space-2); align-content: start; justify-items: start; padding-top: var(--space-5); border-top: 1px solid var(--color-border-strong); font-size: 16px; }
+.clinic h3 { font-family: var(--font-serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+.clinic address { font-style: normal; }
+.clinic p { color: var(--color-text-secondary); }
+@media (min-width: 640px) {
+  .clinics { grid-template-columns: 1fr 1fr; }
+  .clinic { grid-row: span 4; grid-template-rows: subgrid; }  /* keeps both cards level when one line wraps */
+}
 .contact-lines { display: grid; gap: var(--space-1); }
 .contact-lines a { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); text-decoration: none; font-weight: 500; }
 .contact-lines .icon { color: var(--color-accent); }
@@ -238,6 +244,8 @@ em { font-style: italic; }
 .footer-grid ul { list-style: none; padding: 0; display: grid; gap: var(--space-1); }
 .footer-grid ul a { color: var(--color-text-inverse-muted); text-decoration: none; display: inline-flex; min-height: 40px; align-items: center; }
 .footer-grid ul a:hover { color: var(--color-text-inverse); }
+.footer-grid .footer-clinics { gap: var(--space-3); color: var(--color-text-inverse-muted); font-size: 15px; max-width: 34ch; }
+.footer-clinics b { display: block; font-weight: 500; color: var(--color-text-inverse); }
 .footer-grid .social { margin-left: -10px; }
 .footer-grid .social a { color: var(--color-accent-on-inverse); min-height: 0; }
 .footer-grid .social a:hover { background: rgb(247 224 167 / 0.12); color: var(--color-text-inverse); }
@@ -374,8 +382,8 @@ em { font-style: italic; }
   .doctor .pd-arch, .visit-info .photo { display: none; }
   .doctor-grid { gap: 0; }
 }
-section[id], #callback { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
-@media (min-width: 1024px) { section[id], #callback { scroll-margin-top: calc(var(--header-h-lg) + var(--space-4)); } }
+section[id], #callback, .clinic[id] { scroll-margin-top: calc(var(--header-h) + var(--space-4)); }
+@media (min-width: 1024px) { section[id], #callback, .clinic[id] { scroll-margin-top: calc(var(--header-h-lg) + var(--space-4)); } }
 .footer-grid ul.social, .sheet ul.social, .utility ul.social { display: flex; gap: var(--space-1); }
 @media (min-width: 1024px) {
   .explorer-head .tabs { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: nowrap; }

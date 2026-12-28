@@ -78,44 +78,49 @@
      Row: [name, benefit, price label, price, previous price, slug]. A string row is a group heading. */
   var T = {
     lips: { label: "Lips", cap: "Lip treatments are planned to keep your natural shape.", rows: [
-      ["Lip filler, 0.5 ml", "Soft shape and balance, starting from a subtle 0.5 ml.", "From", "£159", "", "lip-filler"],
-      ["Lip filler, 1 ml", "More definition and volume, still in proportion.", "From", "£210", "", "lip-filler"] ] },
+      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£210", "", "lip-filler"],
+      ["Lip filler, 0.5 ml", "Soft shape and balance, starting from a subtle 0.5 ml.", "Price", "On consultation", "", "lip-filler"] ] },
     eyes: { label: "Under-eyes (tear troughs)", cap: "Under-eye treatment aims for a rested look, not a filled one.", rows: [
-      ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "From", "£275", "", "tear-trough-filler"],
-      ["Polynucleotides", "A course of three to support thin, delicate skin.", "From", "£599", "", "polynucleotides"] ] },
+      ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "Price", "£350", "", "tear-trough-filler"],
+      ["Polynucleotides", "Supports thin, delicate skin under the eyes.", "Per session", "£249", "", "polynucleotides"] ] },
     face: { label: "Cheeks, nose, chin & jawline", cap: "Small changes to structure can restore balance across the face.", rows: [
-      ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "From", "£250", "", "cheek-filler"],
-      ["Chin & jawline filler", "Defines your profile, in proportion with your features.", "From", "£250", "", "chin-and-jawline-filler"],
+      ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "Price", "£250", "", "cheek-filler"],
+      ["Jawline filler", "Defines the jawline. Often planned with cheek filler to balance your profile.", "From", "£400", "", "jawline-filler"],
+      ["Chin filler", "Defines your profile, in proportion with your features.", "Price", "On consultation", "", "chin-filler"],
       ["Non-surgical nose reshaping", "Smooths small bumps and uneven contours without surgery.", "Price", "On consultation", "", "non-surgical-nose-reshaping"],
       ["Non-surgical face lift", "A personalised plan to restore definition and balance.", "Price", "On consultation", "", "non-surgical-face-lift"] ] },
     lines: { label: "Forehead, frown, crow’s feet & smile lines", cap: "Lines are assessed in person, so the plan suits how your face moves.", rows: [
       ["Lines & wrinkles consultation", "An assessment of frown lines, forehead lines and crow’s feet, with your options explained.", "Start with", "Consultation", "", "lines-and-wrinkles"],
-      ["Nose-to-mouth lines", "Softens deep smile lines for a fresher look.", "From", "£250", "", "nose-to-mouth-lines"] ] },
+      ["Nose-to-mouth lines", "Filler that softens deep smile lines for a fresher look.", "Price", "£200", "", "nose-to-mouth-lines"],
+      ["Marionette lines", "Filler that softens the lines running down from the corners of the mouth.", "Price", "£200", "", "marionette-lines"] ] },
     skin: { label: "Face & neck", cap: "Skin treatments improve hydration, texture and glow over a course.", rows: [
       "Skin boosters",
-      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "From", "£249", "£300", "profhilo"],
-      ["Juvelook®", "A collagen-stimulating skin booster for smoother, firmer-looking skin.", "From", "£350", "", "juvelook"],
-      ["Lenisna®", "A collagen-stimulating skin booster for hydration and gradual firmness.", "From", "£350", "", "lenisna"],
-      ["Skin boosters, course of three", "A course for hydration and finer texture.", "From", "£599", "", "skin-boosters"],
+      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "Per session", "£275", "", "profhilo"],
+      ["Profhilo® Body", "Deep hydration for areas of skin on the body.", "Per session", "£350", "", "profhilo-body"],
+      ["Juvelook®", "A collagen-stimulating skin booster for smoother, firmer-looking skin.", "Price", "On consultation", "", "juvelook"],
+      ["Lenisna®", "A collagen-stimulating skin booster for hydration and gradual firmness.", "Price", "On consultation", "", "lenisna"],
+      ["Skin boosters, course of three", "A course for hydration and finer texture.", "Price", "On consultation", "", "skin-boosters"],
+      "Skincare",
+      ["Medical-grade skincare", "A personal skin consultation and a treatment tailored to you, with Obagi skincare.", "From", "£100", "", "medical-grade-skincare"],
       "Renewal",
-      ["Microneedling", "Stimulates collagen to refine texture and tighten.", "From", "£150", "", "microneedling-and-exosomes"],
-      ["Medium-depth skin peel", "Renews dull, uneven skin.", "From", "£250", "", "chemical-peels"],
-      ["PRP", "Uses your own plasma to rejuvenate skin or support hair.", "From", "£250", "", "prp"] ] },
+      ["Microneedling", "Stimulates collagen to refine texture and tighten.", "Price", "On consultation", "", "microneedling-and-exosomes"],
+      ["Medium-depth skin peel", "Renews dull, uneven skin.", "Price", "On consultation", "", "chemical-peels"],
+      ["PRP", "Uses your own plasma to rejuvenate skin or support hair.", "Price", "On consultation", "", "prp"] ] },
     lift: { label: "Face, jawline & neck", cap: "Lifting and collagen treatments work gradually, with results building over weeks.", rows: [
       "Biostimulators",
       ["Sculptra®", "Gradually restores lost volume by stimulating your own collagen.", "Price", "On consultation", "", "sculptra"],
-      ["Radiesse®", "Restores structure and firmness while stimulating collagen.", "From", "£450", "", "radiesse"],
+      ["Radiesse®", "Restores structure and firmness while stimulating collagen.", "Price", "On consultation", "", "radiesse"],
       "HIFU",
-      ["HIFU, face & neck", "Focused ultrasound for gradual lifting and tightening of the face and neck.", "From", "£450", "", "hifu-face-and-neck"],
+      ["HIFU, face & neck", "Focused ultrasound for gradual lifting and tightening of the face and neck.", "Price", "On consultation", "", "hifu-face-and-neck"],
       "Contouring",
-      ["Fat dissolving", "Reduces small pockets of stubborn fat.", "From", "£125", "", "fat-dissolving"] ] }
+      ["Fat dissolving", "Reduces small pockets of stubborn fat.", "Price", "On consultation", "", "fat-dissolving"] ] }
   };
   T.popular = { label: "Choose a concern to see the area", title: "Popular treatments",
     cap: "Choose a concern above to see where it is treated and what it costs.", rows: [
-      ["Lip filler", "Soft shape and balance, starting from a subtle 0.5 ml.", "From", "£159", "", "lip-filler"],
-      ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "From", "£275", "", "tear-trough-filler"],
-      ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "From", "£250", "", "cheek-filler"],
-      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "From", "£249", "£300", "profhilo"] ] };
+      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£210", "", "lip-filler"],
+      ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "Price", "£350", "", "tear-trough-filler"],
+      ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "Price", "£250", "", "cheek-filler"],
+      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "Per session", "£275", "", "profhilo"] ] };
   /* treatments:end */
   var list = document.getElementById('txList');
   var listTitle = document.getElementById('txListTitle');
@@ -387,6 +392,8 @@
     document.getElementById('cbSuccessText').textContent = text;
     var s = document.getElementById('cbSuccess'); s.hidden = false; s.focus();
   }
+  /* Tells tracking.js that the form was completed. Never pass on what the visitor typed. */
+  function announce(method) { document.dispatchEvent(new CustomEvent('callback-request', { detail: { method: method } })); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('cbName');
@@ -408,7 +415,8 @@
     if (!endpoint) {
       var msg = 'Hello Amoraa Clinic, please could you call me back.\nName: ' + name.value.trim() + '\nNumber: ' + tel.value.trim() + '\nBest time: ' + time;
       window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      done('Thank you, ' + first + '.', 'WhatsApp has opened with your details. Press send and we’ll call you back during opening times.');
+      announce('whatsapp');
+      done('Thank you, ' + first + '.', 'WhatsApp has opened with your details. Press send and we’ll call you back.');
       return;
     }
     submit.classList.add('is-busy'); submit.textContent = 'Sending';
@@ -418,7 +426,8 @@
       body: new FormData(form) /* name, phone, best_time, consent, _gotcha */
     }).then(function (r) {
       if (!r.ok) throw new Error('send failed');
-      done('Thank you, ' + first + '.', 'We’ll call ' + tel.value.trim() + ' (' + time.toLowerCase() + ') during opening times.');
+      announce('form');
+      done('Thank you, ' + first + '.', 'We’ll call ' + tel.value.trim() + ' (' + time.toLowerCase() + ').');
     }).catch(function () {
       submit.classList.remove('is-busy'); submit.textContent = 'Request a call back';
       document.getElementById('cbSendErr').hidden = false;
