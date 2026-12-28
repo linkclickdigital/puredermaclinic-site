@@ -77,11 +77,13 @@ em { font-style: italic; }
 .sheet .social a { color: var(--color-primary); }
 
 /* ---------- Hero ---------- */
-.hero { position: relative; overflow: hidden; padding-block: var(--space-8) var(--space-16); }
-.hero-grid { display: grid; gap: var(--space-8); }
+/* Dr Ali is a cut-out with a transparent background, standing straight on the page.
+   The arm is cut by the right edge of the original photo, so the cut-out always touches the right edge of the screen. */
+.hero { position: relative; overflow: hidden; padding-top: var(--space-8); }
+.hero-grid { display: grid; }
 .hero-copy { position: relative; z-index: 1; }
 .hero-copy > .hero-actions { margin-top: var(--space-8); }
-.hero h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-display); line-height: 1.0; letter-spacing: -0.02em; text-wrap: balance; max-width: 11ch; }
+.hero h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--text-display); line-height: 1.0; letter-spacing: -0.02em; }
 .hero-actions { display: grid; gap: var(--space-3); }
 .trust-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); font-size: 14px; color: var(--color-text-secondary); }
 .stars { display: inline-flex; align-items: center; gap: 2px; color: #FBBC04; }  /* Google star yellow: every rating on the site is from Google */
@@ -89,14 +91,7 @@ em { font-style: italic; }
 .stars .g { width: 18px; height: 18px; margin-right: 6px; }  /* Google G, in Google's own colours */
 .trust-line b { font-weight: 600; color: var(--color-text); }
 .trust-line .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--color-text-tertiary); }
-.hero-media { position: relative; z-index: 1; max-width: 520px; width: 100%; justify-self: center; }
-.hero-media .pd-arch { aspect-ratio: 2 / 3; background: var(--color-surface-alt); }
-.hero-media .pd-arch img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.03); transition: transform 1.4s var(--ease-out); }
-.is-loaded .hero-media .pd-arch img { transform: none; }
-.contour { position: absolute; z-index: 0; pointer-events: none; width: 900px; max-width: none; right: -420px; top: 120px; }
-.contour path { fill: none; stroke: var(--color-accent-decor); stroke-width: 1.25; stroke-dasharray: 1600; stroke-dashoffset: 0; }
-.js-anim .contour path { stroke-dashoffset: 1600; transition: stroke-dashoffset 2.4s var(--ease-in-out) 0.3s; }
-.js-anim.is-loaded .contour path { stroke-dashoffset: 0; }
+.hero-photo { display: block; width: 100%; height: auto; }
 
 /* ---------- Proof strip ---------- */
 .proof { border-block: 1px solid var(--color-border-subtle); background: var(--color-surface); }
@@ -255,6 +250,7 @@ em { font-style: italic; }
 /* ---------- Booking bar (mobile) ---------- */
 .bookbar-wrap { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-bookbar); transition: transform var(--duration-slow) var(--ease-out); }
 .bookbar-wrap.is-hidden, .menu-open .bookbar-wrap { transform: translateY(110%); }
+.bookbar-wrap .pd-btn { min-width: 0; padding-inline: var(--space-4); }
 .bookbar-wrap .pd-bookbar { background: rgb(247 245 240 / 0.86); box-shadow: var(--shadow-bar), inset 0 1px 0 rgb(255 255 255 / 0.7); padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 
 /* ---------- Reveal (only elements below the first screen are armed) ---------- */
@@ -263,7 +259,11 @@ em { font-style: italic; }
 
 /* =========================== Tablet =========================== */
 @media (min-width: 768px) {
-  .hero-actions { grid-auto-flow: column; justify-content: start; }
+  .hero { display: grid; align-items: center; min-height: calc(min(47vw, 26rem) * 1.626 + 2rem); padding-block: var(--space-12); }  /* 1.626: height of the cut-out for its width */
+  .hero-copy { width: calc(50% - var(--space-8)); }
+  .hero-media { position: absolute; right: 0; bottom: 0; width: min(47%, 26rem); aspect-ratio: 950 / 1545; clip-path: inset(-10% 0 0 -10%); }  /* down to the folded arms; the clip only cuts the bottom and right */
+  .hero h1 { font-size: clamp(2.625rem, 5.6vw, 4.75rem); line-height: 1.04; }
+  .hero-actions { display: flex; flex-wrap: wrap; }
   .proof ul { grid-template-columns: repeat(4, 1fr); }
   .proof li, .proof li:nth-child(even) { padding: var(--space-6) var(--space-5); border-bottom: 0 !important; border-right: 1px solid var(--color-border-subtle); }
   .proof li:first-child { padding-left: 0; }
@@ -316,12 +316,13 @@ em { font-style: italic; }
   .is-scrolled .brand-full { transform: translate(calc(var(--pendant-w) * -0.24), 21px); }  /* 0.24: half the width the pendant loses */
   .is-scrolled .brand-emblem { transform: translateX(calc(var(--pendant-w) * -0.24)); }
   .pd-menu-btn { display: none; }
-  .hero { padding-block: var(--space-12) var(--space-20); }
-  .hero-grid { grid-template-columns: repeat(12, 1fr); gap: var(--space-8); align-items: center; }
-  .hero-copy { grid-column: 1 / 8; }
-  .hero h1 { font-size: clamp(3.25rem, 0.5rem + 4.3vw, 4.5rem); line-height: 1.06; }  /* each sentence on its own line */
-  .hero-media { grid-column: 8 / 13; max-width: none; }
-  .contour { right: -140px; top: 40px; width: 1100px; }
+  /* Homepage: the hero starts behind the header, at the top of the page, and fills the first screen. */
+  .hero { --hero-top: calc(var(--pendant-up) + var(--header-h-lg)); --hero-h: clamp(44rem, 100svh, 70rem); min-height: var(--hero-h); margin-top: calc(-1 * var(--hero-top)); padding-block: calc(var(--hero-top) + var(--space-16)) var(--space-12); }
+  body:has(.hero) .utility { position: relative; z-index: 1; background: none; }
+  body:has(.hero) .site-header:not(.is-scrolled) { background: none; }
+  .hero-copy { width: auto; max-width: 42rem; }
+  .hero h1 { font-size: clamp(3.25rem, 0.5rem + 4.3vw, 4.75rem); }  /* each sentence on its own line */
+  .hero-media { width: min(38%, calc(var(--hero-h) * 0.615 - 74px)); }  /* the height part keeps Dr Ali's hair clear of the menu */
   .explorer-head { grid-template-columns: repeat(12, 1fr); align-items: end; }
   .explorer-head > div { grid-column: 1 / 7; }
   .explorer-head .tabs { grid-column: 7 / 13; justify-content: flex-end; flex-wrap: wrap; margin: 0; padding: 0; overflow: visible; }
@@ -359,8 +360,6 @@ em { font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .contour path { transition: none !important; stroke-dashoffset: 0 !important; }
-  .hero-media .pd-arch img { transform: none; transition: none; }
 }
 
 /* Selected states for ARIA tabs and radio chips (components.css styles aria-pressed) */
@@ -368,7 +367,6 @@ em { font-style: italic; }
 .pd-acc__item h3 { font: inherit; }
 
 /* ---------- Mobile refinements (checked at 375px) ---------- */
-.hero h1 { max-width: none; text-wrap: wrap; }
 .hero h1 em { white-space: nowrap; }  /* keeps "Ageing Well" on one line */
 .trust-line > span { white-space: nowrap; }
 .pd-link { display: inline-flex; align-items: center; min-height: 44px; }
@@ -376,9 +374,17 @@ em { font-style: italic; }
   .trust-line .dot { display: none; }
   .trust-line { column-gap: var(--space-4); }
 }
-@media (max-width: 767px) {
-  .hero { padding-bottom: var(--space-12); }
-  .hero-media { max-width: 320px; }
+@media (max-width: 767.98px) {
+  /* Phones: headline, then Dr Ali rising beside its last line, then the rest. The cut-out fades out at the bottom.
+     The photo comes last in the HTML, so it is moved up here. It holds no links, so the tab order is unaffected. */
+  .hero { --hero-fade: linear-gradient(180deg, #000 86%, rgb(0 0 0 / 0.86) 90%, rgb(0 0 0 / 0.5) 94.5%, rgb(0 0 0 / 0.14) 98%, transparent); padding-bottom: var(--space-10); }
+  .hero-copy { display: contents; }
+  .hero-copy > * { position: relative; z-index: 1; order: 3; }
+  .hero-copy > :is(.pd-overline, h1) { order: 1; }
+  .hero-media { order: 2; justify-self: end; width: min(80vw, 23rem); aspect-ratio: 950 / 1500; overflow: hidden; margin: calc(-1 * var(--space-10)) calc(-1 * var(--gutter)) 0 0; -webkit-mask-image: var(--hero-fade); mask-image: var(--hero-fade); }
+  .hero h1 { max-width: 7.6em; }  /* always three lines, so the headline stays clear of the photo */
+  .hero-copy > .lead { margin-top: 0; }
+  .trust-line .dot { display: none; }
   .doctor .pd-arch, .visit-info .photo { display: none; }
   .doctor-grid { gap: 0; }
 }
@@ -388,8 +394,6 @@ section[id], #callback, .clinic[id] { scroll-margin-top: calc(var(--header-h) + 
 @media (min-width: 1024px) {
   .explorer-head .tabs { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: nowrap; }
 }
-@media (max-width: 1023px) { .contour { display: none; } }
-@media (min-width: 1024px) { .contour { width: 900px; right: -220px; top: 70px; } }
 
 /* ---------- Face map (treatment explorer) ---------- */
 .explorer-media .frame.facemap { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--color-surface-alt); }
@@ -419,20 +423,30 @@ section[id], #callback, .clinic[id] { scroll-margin-top: calc(var(--header-h) + 
   .tabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; scroll-snap-type: none; }
 }
 
-/* ---------- Tablet (768–1023px): hero stays two columns ---------- */
+/* Narrow desktops: smaller hero buttons, so they stay clear of the plant */
+@media (min-width: 1024px) and (max-width: 1199px) and (orientation: portrait) {  /* large tablets held upright: a shorter hero and a larger Dr Ali */
+  .hero { --hero-h: clamp(44rem, 100svh, 54rem); }
+  .hero-media { width: min(45%, calc(var(--hero-h) * 0.615 - 74px)); }
+}
+@media (min-width: 1200px) {  /* larger screens crop Dr Ali above the folded arms, so the face stays large */
+  .hero-media { width: min(38%, calc(var(--hero-h) * 0.713 - 103px)); aspect-ratio: 950 / 1370; min-height: 0; }  /* min-height: 0 lets the box crop the taller photo */
+}
+@media (min-width: 1024px) and (max-width: 1199px) { .hero-actions .pd-btn--lg { height: var(--button-h-md); padding: 0 var(--space-5); } }
+
+/* ---------- Tablet (768–1023px): smaller hero text and buttons ---------- */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .hero { padding-block: var(--space-10) var(--space-16); }
-  .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: var(--space-8); align-items: center; }
-  .hero h1 { font-size: clamp(2.5rem, 1rem + 4.2vw, 3.5rem); }
   .hero .lead { font-size: var(--text-body); max-width: 34ch; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .hero-actions { max-width: 19rem; }  /* keeps the buttons clear of the photo */
+  .page-head .hero-actions { max-width: none; }
   .hero-actions .pd-btn--lg { flex: 1 1 190px; height: var(--button-h-md); padding: 0 var(--space-5); }
-  .hero-media { max-width: none; justify-self: stretch; }
   .trust-line { font-size: 13px; }
+  .trust-line .dot { display: none; }
 }
 
-/* Desktop: anchor the gold line to the image column so it never crosses the copy */
-@media (min-width: 1024px) { .contour { left: calc(50% + 24px); right: auto; } }
+/* ---------- Tablet (768–1023px): Dr Ali's photo sits beside the text ---------- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .doctor-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--space-10); align-items: center; }
+}
 
 /* ---------- Tablet (768–1023px): treatment explorer stays two columns ---------- */
 @media (min-width: 768px) and (max-width: 1023px) {
@@ -448,9 +462,15 @@ section[id], #callback, .clinic[id] { scroll-margin-top: calc(var(--header-h) + 
 .consent[hidden] { display: none; }
 /* sit above the mobile booking bar while it is showing */
 @media (max-width: 1023px) {
-  body:has(.bookbar-wrap:not(.is-hidden)) .consent { bottom: calc(var(--bookbar-h) + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
+  /* At the very top of the page the cookie box takes the booking bar's place, so it doesn't cover Dr Ali's face. */
+  body:has(.consent:not([hidden])):not(:has(.site-header.is-scrolled)) .bookbar-wrap { transform: translateY(110%); }
+  body:has(.site-header.is-scrolled):has(.bookbar-wrap:not(.is-hidden)) .consent { bottom: calc(var(--bookbar-h) + env(safe-area-inset-bottom, 0px) + var(--space-3)); }
 }
 .consent-title { font-family: var(--font-serif); font-size: 22px; line-height: 1.2; }
+@media (max-width: 479px) {  /* shorter on phones, so Dr Ali's face stays in view; screen readers still get the title */
+  .consent { padding: var(--space-4); }
+  .consent-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 .consent-text { font-size: 14px; line-height: 1.5; color: var(--color-text-secondary); }
 .consent-text a { color: var(--color-accent); }
 .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-1); }

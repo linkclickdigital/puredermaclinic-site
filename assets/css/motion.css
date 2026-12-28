@@ -24,20 +24,18 @@
 .js-anim .hero .lead { animation: fadeUp 1100ms var(--ease-expo) 700ms both; }
 .js-anim .hero-actions { animation: fadeUp 1100ms var(--ease-expo) 850ms both; }
 .js-anim .hero .trust-line { animation: fadeUp 1100ms var(--ease-expo) 1000ms both; }
-.js-anim .hero-media .pd-arch { animation: archReveal 1800ms var(--ease-silk) 200ms both; }
-.js-anim .hero-media .pd-arch img { animation: settle 2600ms var(--ease-expo) 200ms both; }
+.js-anim .hero-media { animation: heroIn 1400ms var(--ease-expo) 100ms both; }
+.js-anim .hero-photo { animation: heroSettle 2600ms var(--ease-expo) 100ms both; transform-origin: 100% 100%; }
 
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes lineUp { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes heroIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes heroSettle { from { scale: 1.04; } to { scale: 1; } }
 @keyframes archReveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes settle { from { scale: 1.14; } to { scale: 1; } }
 
 /* ---------- Parallax (JS writes --py on [data-parallax]) ---------- */
 .parallax-img { transform: translate3d(0, var(--py, 0px), 0) scale(1.12); will-change: transform; transition: none !important; }
-.hero-media .pd-arch img.parallax-img { transform: translate3d(0, var(--py, 0px), 0) scale(1.08); }
-.contour { transform: translate3d(0, var(--py, 0px), 0); }
-.js-anim .contour { animation: drift 14s ease-in-out infinite alternate; }
-@keyframes drift { from { translate: 0 -6px; } to { translate: 0 8px; } }
 
 /* ---------- Section reveals (armed by JS only below the first screen) ---------- */
 .js-anim .reveal.armed { opacity: 0; transform: translateY(28px); }
@@ -117,8 +115,7 @@
 
 /* ---------- Reduced motion: everything static ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .parallax-img, .hero-media .pd-arch img.parallax-img { transform: scale(1.04); }
-  .contour { transform: none; }
+  .parallax-img { transform: scale(1.04); }
   .closing-line path { stroke-dashoffset: 0; }
   .site-header.is-hidden { transform: none; }
 }

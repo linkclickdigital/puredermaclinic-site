@@ -31,13 +31,14 @@
     });
   }
 
-  /* Mobile booking bar: shows once the hero buttons have scrolled away */
+  /* Mobile booking bar: shows whenever the hero buttons are off screen, including below the first screen.
+     The bottom margin is the height of the bar, so a button hidden behind the bar counts as off screen. */
   var bar = document.getElementById('bookbar');
   var cta = document.getElementById('heroCta');
   if (bar && cta && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (e) {
-      bar.classList.toggle('is-hidden', e[0].isIntersecting || e[0].boundingClientRect.top > 0);
-    }).observe(cta);
+      bar.classList.toggle('is-hidden', e[0].isIntersecting);
+    }, { rootMargin: '0px 0px -88px 0px' }).observe(cta);
   } else if (bar) { bar.classList.remove('is-hidden'); }
 
   /* Mobile menu sheet */
