@@ -637,6 +637,7 @@ body:has(.site-header.is-hidden) .tx-nav { top: 0; }
 .tp-sources h2 { font-size: 15px; font-weight: 600; color: var(--color-text); }
 .tp-sources ul { padding-left: 1.25em; margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
 .tp-sources .pd-link { display: inline; }
+.tp-shots > .ba-card { max-width: 640px; } /* one pair on its own: never wider than its photo files */
 @media (min-width: 768px) {
   .tp-portrait { display: block; }
   .tp-facts dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); padding-block: var(--space-10); }
