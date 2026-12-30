@@ -96,7 +96,7 @@
       ["Marionette lines", "Filler that softens the lines running down from the corners of the mouth.", "From", "£250", "", "treatments/#marionette-lines"] ] },
     skin: { label: "Face & neck", cap: "Skin treatments improve hydration, texture and glow over a course.", rows: [
       "Skin boosters",
-      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "Per session", "£275", "", "treatments/#profhilo"],
+      ["Profhilo®", "Deep hydration for firmer, brighter skin. Three sessions, four weeks apart.", "Per session", "£275", "", "treatments/profhilo/"],
       ["Profhilo® Body", "Deep hydration for areas of skin on the body.", "Per session", "£350", "", "treatments/#profhilo-body"],
       ["Juvelook®", "A collagen-stimulating skin booster for smoother, firmer-looking skin.", "From", "£450", "", "treatments/#juvelook"],
       ["Lenisna®", "A collagen-stimulating skin booster for hydration and gradual firmness.", "From", "£450", "", "treatments/#lenisna"],
@@ -121,7 +121,7 @@
       ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£250", "", "treatments/#lip-filler"],
       ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "Price", "£350", "", "treatments/#tear-trough-filler"],
       ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "From", "£250", "", "treatments/#cheek-filler"],
-      ["Profhilo®", "Deep hydration for firmer, brighter skin. Two to three sessions.", "Per session", "£275", "", "treatments/#profhilo"] ] };
+      ["Profhilo®", "Deep hydration for firmer, brighter skin. Three sessions, four weeks apart.", "Per session", "£275", "", "treatments/profhilo/"] ] };
   /* treatments:end */
   var list = document.getElementById('txList');
   var listTitle = document.getElementById('txListTitle');

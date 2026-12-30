@@ -618,7 +618,6 @@ body:has(.site-header.is-hidden) .tx-nav { top: 0; }
 .quote blockquote, .tp-quote figcaption span { text-wrap: balance; }
 .page-head-copy > .tp-quote { margin-top: var(--space-6); gap: var(--space-3); }
 .page-head-copy > .tp-quote + .lead { margin-top: var(--space-6); }
-.tp-model { margin-top: var(--space-3); font-size: 14px; color: var(--color-text-secondary); }  /* a patient's quote sits beside this picture */
 .page-head-copy > .tp-rating { width: fit-content; min-height: 48px; margin-block: -14px -6px; font-size: 15px; text-decoration: none; }  /* 48 px to tap, without the extra space */
 .tp-rating:hover span:last-child { text-decoration: underline; text-underline-offset: 3px; }
 .tp-said { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
@@ -659,6 +658,7 @@ body:has(.site-header.is-hidden) .tx-nav { top: 0; }
   .tp-results { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; row-gap: var(--space-4); }  /* same columns as .tx-info-grid */
   .tp-results > .sec-head, .tp-results-text { grid-column: 1 / 5; }
   .tp-shots { grid-column: 6 / 13; grid-row: 1 / 3; }
+  .tp-results--words > .tp-results-text { grid-column: 6 / 13; }  /* no before-and-after photos yet */
   .tp-said { grid-column: 1 / -1; margin-top: var(--space-4); }
   .tp-reviews { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); overflow: visible; margin-inline: 0; padding: 0; }
   .tp-care { grid-template-columns: repeat(3, minmax(0, 1fr)); }
