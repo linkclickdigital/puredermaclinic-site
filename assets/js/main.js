@@ -79,8 +79,8 @@
      Row: [name, benefit, price label, price, previous price, link]. A string row is a group heading. */
   var T = {
     lips: { label: "Lips", cap: "Lip treatments are planned to keep your natural shape.", rows: [
-      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£250", "", "treatments/#lip-filler"],
-      ["Lip filler, 0.5 ml", "Soft shape and balance, starting from a subtle 0.5 ml.", "Price", "On consultation", "", "treatments/#lip-filler"] ] },
+      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£250", "", "treatments/lip-filler/"],
+      ["Lip filler, 0.5 ml", "Soft shape and balance, starting from a subtle 0.5 ml.", "Price", "On consultation", "", "treatments/lip-filler/"] ] },
     eyes: { label: "Under-eyes (tear troughs)", cap: "Under-eye treatment aims for a rested look, not a filled one.", rows: [
       ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "Price", "£350", "", "treatments/#tear-trough-filler"],
       ["Polynucleotides", "Supports thin, delicate skin under the eyes.", "Per session, from", "£249", "", "treatments/polynucleotides/"] ] },
@@ -118,7 +118,7 @@
   };
   T.popular = { label: "Choose a concern to see the area", title: "Popular treatments",
     cap: "Choose a concern above to see where it is treated and what it costs.", rows: [
-      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£250", "", "treatments/#lip-filler"],
+      ["Lip filler, 1 ml", "Definition and volume, in proportion with your features.", "Price", "£250", "", "treatments/lip-filler/"],
       ["Tear trough filler", "Softens hollows under the eyes so you look rested.", "Price", "£350", "", "treatments/#tear-trough-filler"],
       ["Cheek filler", "Restores gentle lift and structure to the mid-face.", "From", "£250", "", "treatments/#cheek-filler"],
       ["Profhilo®", "Deep hydration for firmer, brighter skin. Three sessions, four weeks apart.", "Per session", "£275", "", "treatments/profhilo/"] ] };
