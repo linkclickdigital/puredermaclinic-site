@@ -109,7 +109,7 @@
       ["PRP", "Uses your own plasma to rejuvenate skin or support hair.", "Per session", "£250", "", "treatments/#prp"] ] },
     lift: { label: "Face, jawline & neck", cap: "Lifting and collagen treatments work gradually, with results building over weeks.", rows: [
       "Biostimulators",
-      ["Sculptra®", "Gradually restores lost volume by stimulating your own collagen.", "Price", "On consultation", "", "treatments/#sculptra"],
+      ["Sculptra®", "Gradually restores lost volume by stimulating your own collagen.", "Per session", "£450", "", "treatments/sculptra/"],
       ["Radiesse®", "Restores structure and firmness while stimulating collagen.", "Price", "On consultation", "", "treatments/#radiesse"],
       "HIFU",
       ["HIFU, face", "Focused ultrasound for gradual lifting and tightening of the face. Adding the neck costs £100 more.", "From", "£350", "", "treatments/#hifu-face-and-neck"],
@@ -137,10 +137,11 @@
     var d = T[key || 'popular'];
     list.innerHTML = d.rows.map(function (r) {
       if (typeof r === 'string') return '<li class="t-group" role="presentation">' + esc(r) + '</li>';
-      return '<li class="t-row"><a href="' + r[5] + '"><span class="name">' + esc(r[0]).replace(/\u00AE/g, '<sup>\u00AE</sup>') + '</span>' +
+      var page = r[5].indexOf('#') < 0; /* has its own page: show the round arrow (same markup as GO_ICON in tools/build_site.py) */
+      return '<li class="t-row' + (page ? ' t-row--page' : '') + '"><a href="' + r[5] + '"><span class="name">' + esc(r[0]).replace(/\u00AE/g, '<sup>\u00AE</sup>') + '</span>' +
         '<span class="desc">' + esc(r[1]) + '</span><span class="price"><small>' + esc(r[2]) + '</small><b>' + esc(r[3]) + '</b>' +
         (r[4] ? '<s>usually ' + esc(r[4]) + '</s>' : '') + '</span>' +
-        '<svg class="icon arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>';
+        (page ? '<span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>' : '') + '</a></li>';
     }).join('');
     list.classList.remove('swap'); void list.offsetWidth; list.classList.add('swap');
     if (listTitle) listTitle.textContent = d.title || d.label;

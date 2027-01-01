@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../assets/css/fonts.css??v=20261228t">
 <link rel="stylesheet" href="../assets/css/tokens.css??v=20261228t">
 <link rel="stylesheet" href="../assets/css/components.css??v=20261228t">
-<link rel="stylesheet" href="../assets/css/site.css?v=20261230r">
+<link rel="stylesheet" href="../assets/css/site.css?v=20270101a">
 <link rel="stylesheet" href="../assets/css/motion.css??v=20261228t">
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-anim")}</script>
 <meta name="google-site-verification" content="QrRzt9vQVQI7G8hdS2Yn4737KoZqkMHOyGbmzw3Roe0">
@@ -446,13 +446,15 @@
         },
         {
           "@type": "Offer",
-          "url": "https://amoraaclinic.com/treatments/#sculptra",
+          "url": "https://amoraaclinic.com/treatments/sculptra/",
           "itemOffered": {
             "@type": "Service",
             "name": "Sculptra®",
             "description": "Gradually restores lost volume by stimulating your own collagen.",
             "category": "Lifting & contouring"
-          }
+          },
+          "price": 450,
+          "priceCurrency": "GBP"
         },
         {
           "@type": "Offer",
@@ -782,8 +784,8 @@
         <p class="muted">Lip treatments are planned to keep your natural shape.</p>
       </div>
       <ul class="t-list">
-        <li class="t-row" id="lip-filler"><div class="item"><span class="name">Lip filler, 1 ml</span><span class="desc">Definition and volume, in proportion with your features. <a class="pd-link" href="../treatments/lip-filler/">More about lip filler</a></span><span class="price"><small>Price</small><b>£250</b></span></div></li>
-        <li class="t-row"><div class="item"><span class="name">Lip filler, 0.5 ml</span><span class="desc">Soft shape and balance, starting from a subtle 0.5 ml.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
+        <li class="t-row t-row--page" id="lip-filler"><div class="item"><span class="name">Lip filler, 1 ml</span><span class="desc">Definition and volume, in proportion with your features. <a class="pd-link t-open" href="../treatments/lip-filler/">More about lip filler</a></span><span class="price"><small>Price</small><b>£250</b></span><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></div></li>
+        <li class="t-row t-row--page"><div class="item"><span class="name">Lip filler, 0.5 ml</span><span class="desc">Soft shape and balance, starting from a subtle 0.5 ml.</span><span class="price"><small>Price</small><b>On consultation</b></span><a class="t-open" href="../treatments/lip-filler/" aria-label="More about lip filler"><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a></div></li>
       </ul>
     </section>
     <section class="tx-sec" id="eyes" aria-labelledby="tx-eyes">
@@ -792,9 +794,9 @@
         <p class="muted">Under-eye treatment aims for a rested look, not a filled one.</p>
       </div>
       <ul class="t-list">
-        <li class="t-row" id="tear-trough-filler"><div class="item"><span class="name">Tear trough filler</span><span class="desc">Softens hollows under the eyes so you look rested. <a class="pd-link" href="../treatments/tear-trough-filler/">More about tear trough filler</a></span><span class="price"><small>Price</small><b>£350</b></span></div></li>
-        <li class="t-row" id="polynucleotides"><div class="item"><span class="name">Polynucleotides</span><span class="desc">Supports thin, delicate skin under the eyes. <a class="pd-link" href="../treatments/polynucleotides/">More about polynucleotides</a></span><span class="price"><small>Per session, from</small><b>£249</b></span></div></li>
-        <li class="t-row"><div class="item"><span class="name">Polynucleotides, course of three</span><span class="desc">Supports thin, delicate skin under the eyes.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
+        <li class="t-row t-row--page" id="tear-trough-filler"><div class="item"><span class="name">Tear trough filler</span><span class="desc">Softens hollows under the eyes so you look rested. <a class="pd-link t-open" href="../treatments/tear-trough-filler/">More about tear trough filler</a></span><span class="price"><small>Price</small><b>£350</b></span><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></div></li>
+        <li class="t-row t-row--page" id="polynucleotides"><div class="item"><span class="name">Polynucleotides</span><span class="desc">Supports thin, delicate skin under the eyes. <a class="pd-link t-open" href="../treatments/polynucleotides/">More about polynucleotides</a></span><span class="price"><small>Per session, from</small><b>£249</b></span><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></div></li>
+        <li class="t-row t-row--page"><div class="item"><span class="name">Polynucleotides, course of three</span><span class="desc">Supports thin, delicate skin under the eyes.</span><span class="price"><small>Price</small><b>On consultation</b></span><a class="t-open" href="../treatments/polynucleotides/" aria-label="More about polynucleotides"><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a></div></li>
       </ul>
     </section>
     <section class="tx-sec" id="face" aria-labelledby="tx-face">
@@ -830,10 +832,10 @@
       </div>
       <ul class="t-list">
         <li class="t-group" role="presentation">Skin boosters</li>
-        <li class="t-row" id="profhilo"><div class="item"><span class="name">Profhilo<sup>&reg;</sup></span><span class="desc">Deep hydration for firmer, brighter skin. Three sessions, four weeks apart. <a class="pd-link" href="../treatments/profhilo/">More about Profhilo</a></span><span class="price"><small>Per session</small><b>£275</b></span></div></li>
+        <li class="t-row t-row--page" id="profhilo"><div class="item"><span class="name">Profhilo<sup>&reg;</sup></span><span class="desc">Deep hydration for firmer, brighter skin. Three sessions, four weeks apart. <a class="pd-link t-open" href="../treatments/profhilo/">More about Profhilo</a></span><span class="price"><small>Per session</small><b>£275</b></span><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></div></li>
         <li class="t-row" id="profhilo-body"><div class="item"><span class="name">Profhilo<sup>&reg;</sup> Body</span><span class="desc">Deep hydration for areas of skin on the body.</span><span class="price"><small>Per session</small><b>£350</b></span></div></li>
         <li class="t-row" id="sisthaema-hevo-t"><div class="item"><span class="name">Sisthaema Hevo-T</span><span class="desc">A skin booster for hydration, best suited to more mature skin.</span><span class="price"><small>Price</small><b>£275</b></span></div></li>
-        <li class="t-row"><div class="item"><span class="name">Profhilo<sup>&reg;</sup>, course of three</span><span class="desc">The full course for hydration and firmness.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
+        <li class="t-row t-row--page"><div class="item"><span class="name">Profhilo<sup>&reg;</sup>, course of three</span><span class="desc">The full course for hydration and firmness.</span><span class="price"><small>Price</small><b>On consultation</b></span><a class="t-open" href="../treatments/profhilo/" aria-label="More about Profhilo"><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a></div></li>
         <li class="t-row" id="juvelook"><div class="item"><span class="name">Juvelook<sup>&reg;</sup></span><span class="desc">A collagen-stimulating skin booster for smoother, firmer-looking skin.</span><span class="price"><small>From</small><b>£450</b></span></div></li>
         <li class="t-row" id="lenisna"><div class="item"><span class="name">Lenisna<sup>&reg;</sup></span><span class="desc">A collagen-stimulating skin booster for hydration and gradual firmness.</span><span class="price"><small>From</small><b>£450</b></span></div></li>
         <li class="t-row" id="skin-boosters"><div class="item"><span class="name">Skin boosters, course of three</span><span class="desc">A course for hydration and finer texture.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
@@ -856,7 +858,7 @@
       </div>
       <ul class="t-list">
         <li class="t-group" role="presentation">Biostimulators</li>
-        <li class="t-row" id="sculptra"><div class="item"><span class="name">Sculptra<sup>&reg;</sup></span><span class="desc">Gradually restores lost volume by stimulating your own collagen.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
+        <li class="t-row t-row--page" id="sculptra"><div class="item"><span class="name">Sculptra<sup>&reg;</sup></span><span class="desc">Gradually restores lost volume by stimulating your own collagen. <a class="pd-link t-open" href="../treatments/sculptra/">More about Sculptra</a></span><span class="price"><small>Per session</small><b>£450</b></span><span class="t-go" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></div></li>
         <li class="t-row" id="radiesse"><div class="item"><span class="name">Radiesse<sup>&reg;</sup></span><span class="desc">Restores structure and firmness while stimulating collagen.</span><span class="price"><small>Price</small><b>On consultation</b></span></div></li>
         <li class="t-group" role="presentation">HIFU</li>
         <li class="t-row" id="hifu-face-and-neck"><div class="item"><span class="name">HIFU, face</span><span class="desc">Focused ultrasound for gradual lifting and tightening of the face. Adding the neck costs £100 more.</span><span class="price"><small>From</small><b>£350</b></span></div></li>
@@ -873,7 +875,7 @@
     <div class="sec-head reveal">
       <span class="pd-overline">How pricing works</span>
       <h2 class="h2x" id="pricingTitle">Clear prices, <em>no surprises</em>.</h2>
-      <p class="muted">Prices updated 28 December 2026.</p>
+      <p class="muted">Prices updated 31 December 2026.</p>
     </div>
     <div class="tx-info-body reveal">
       <ul class="pd-checks">
@@ -953,6 +955,6 @@
   </div>
 </div>
 
-<script src="../assets/js/main.js?v=20261230d" defer></script>
+<script src="../assets/js/main.js?v=20270101a" defer></script>
 </body>
 </html>
